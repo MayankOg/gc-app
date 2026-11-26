@@ -1,6 +1,26 @@
 import 'package:flutter/material.dart';
 import '../models/document_models.dart';
+import '../screens/aadhaar_card_screen.dart';
+import '../screens/driving_license_screen.dart';
+import '../screens/pan_card_screen.dart';
+import '../services/local_storage_service.dart';
 import '../theme/app_colors.dart';
+
+void openIssuedDocumentView(
+  BuildContext context, {
+  required LocalStorageService storage,
+  required IssuedDocument doc,
+}) {
+  final Widget screen = switch (doc.kind) {
+    DocumentKind.aadhaar => AadhaarCardScreen(storage: storage, document: doc),
+    DocumentKind.drivingLicense =>
+      DrivingLicenseScreen(storage: storage, document: doc),
+    DocumentKind.pan => PanCardScreen(storage: storage, document: doc),
+  };
+  Navigator.of(context).push(
+    MaterialPageRoute<void>(builder: (_) => screen),
+  );
+}
 
 /// Clean DigiLocker-styled placeholder preview for screens awaiting exact replica screenshots.
 void showDocumentPlaceholderSheet(

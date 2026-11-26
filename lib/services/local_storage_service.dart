@@ -6,10 +6,11 @@ import '../models/document_models.dart';
 
 class LocalStorageService extends ChangeNotifier {
   static const _kLoggedIn = 'dl_is_logged_in';
-  static const _kProfile = 'dl_user_profile_v1';
-  static const _kIssuedDocs = 'dl_issued_docs_v1';
+  static const _kProfile = 'dl_user_profile_v2';
+  static const _kIssuedDocs = 'dl_issued_docs_v3';
   static const _kActivity = 'dl_activity_log_v1';
   static const _kRecentSearches = 'dl_recent_searches_v1';
+  static const _kCredentials = 'dl_verifiable_credentials_v1';
 
   SharedPreferences? _prefs;
   bool _initialized = false;
@@ -18,6 +19,7 @@ class LocalStorageService extends ChangeNotifier {
   List<IssuedDocument> _issuedDocuments = List.of(SeedData.defaultIssuedDocuments);
   List<ActivityEntry> _activityLog = [];
   List<String> _recentSearches = [];
+  List<Map<String, String>> _credentials = [];
 
   bool get isInitialized => _initialized;
   bool get isLoggedIn => _isLoggedIn;
@@ -25,6 +27,8 @@ class LocalStorageService extends ChangeNotifier {
   List<IssuedDocument> get issuedDocuments => List.unmodifiable(_issuedDocuments);
   List<ActivityEntry> get activityLog => List.unmodifiable(_activityLog);
   List<String> get recentSearches => List.unmodifiable(_recentSearches);
+  List<Map<String, String>> get verifiableCredentials =>
+      List.unmodifiable(_credentials);
 
   Future<void> init() async {
     if (_initialized) return;
@@ -98,6 +102,18 @@ class LocalStorageService extends ChangeNotifier {
     _recentSearches =
         _prefs!.getStringList(_kRecentSearches) ?? List.of(SeedData.trendingSearches);
 
+    final rawCreds = _prefs!.getString(_kCredentials);
+    if (rawCreds != null) {
+      try {
+        final decoded = jsonDecode(rawCreds) as List<dynamic>;
+        _credentials = decoded
+            .map((e) => Map<String, String>.from(e as Map))
+            .toList();
+      } catch (_) {
+        _credentials = [];
+      }
+    }
+
     _initialized = true;
     notifyListeners();
   }
@@ -133,6 +149,44 @@ class LocalStorageService extends ChangeNotifier {
       'Offline cache verified (Aadhaar, Driving License, PAN)',
     );
     notifyListeners();
+  }
+
+  Future<void> updateMobile(String mobile) async {
+    final cleaned = mobile.trim();
+    if (cleaned.isEmpty) return;
+    _profile = _profile.copyWith(mobile: cleaned);
+    await _persistProfile();
+    await logActivity('Updated Mobile Number', cleaned);
+    notifyListeners();
+  }
+
+  Future<void> updateEmail(String email) async {
+    final cleaned = email.trim();
+    if (cleaned.isEmpty) return;
+    _profile = _profile.copyWith(email: cleaned);
+    await _persistProfile();
+    await logActivity('Updated Email Address', cleaned);
+    notifyListeners();
+  }
+
+  Future<void> addVerifiableCredential({
+    required String title,
+    required String source,
+    required String docNumber,
+  }) async {
+    final exists = _credentials.any((c) => c['title'] == title);
+    if (!exists) {
+      _credentials.add({
+        'title': title,
+        'source': source,
+        'docNumber': docNumber,
+        'holder': _profile.name,
+        'createdOn': '25/11/2026',
+      });
+      await _prefs?.setString(_kCredentials, jsonEncode(_credentials));
+      await logActivity('Added Verifiable Credential', title);
+      notifyListeners();
+    }
   }
 
   Future<void> addRecentSearch(String query) async {

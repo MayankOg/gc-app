@@ -5,7 +5,9 @@ import '../models/document_models.dart';
 import '../services/local_storage_service.dart';
 import '../theme/app_colors.dart';
 import '../widgets/curved_header.dart';
+import '../widgets/new_in_digilocker_carousel.dart';
 import '../widgets/placeholder_sheet.dart';
+import 'verifiable_credential_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({
@@ -80,6 +82,8 @@ class _HomeScreenState extends State<HomeScreen> {
                   _buildUtilitiesSection(),
                   const SizedBox(height: 22),
                   _buildNeededDocsSection(),
+                  const SizedBox(height: 18),
+                  const NewInDigiLockerCarousel(),
                 ],
               ),
             ),
@@ -248,10 +252,10 @@ class _HomeScreenState extends State<HomeScreen> {
               separatorBuilder: (_, __) => const SizedBox(width: 14),
               itemBuilder: (context, index) => _IssuedHeroCard(
                 doc: docs[index],
-                onTap: () => showDocumentPlaceholderSheet(
+                onTap: () => openIssuedDocumentView(
                   context,
+                  storage: widget.storage,
                   doc: docs[index],
-                  photoAsset: profile.photoAsset,
                 ),
               ),
             ),
@@ -274,11 +278,11 @@ class _HomeScreenState extends State<HomeScreen> {
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 18),
                 child: _CredentialsWalletBanner(
-                  onPressed: () => showFillerReplicaPlaceholder(
-                    context,
-                    title: 'Your Credentials Wallet',
-                    subtitle:
-                        'Exact replica of Credentials Wallet & Verifiable Credentials will be added once you share its reference screenshot.',
+                  onPressed: () => Navigator.of(context).push(
+                    MaterialPageRoute<void>(
+                      builder: (_) =>
+                          VerifiableCredentialScreen(storage: widget.storage),
+                    ),
                   ),
                 ),
               ),
@@ -341,11 +345,23 @@ class _HomeScreenState extends State<HomeScreen> {
               final item = SeedData.utilityItems[index];
               return _GrayTileButton(
                 item: item,
-                onTap: () => showFillerReplicaPlaceholder(
-                  context,
-                  title: item.title.replaceAll('\n', ' '),
-                  assetPath: item.assetPath,
-                ),
+                onTap: () {
+                  if (item.id == 'verifiable_credential') {
+                    Navigator.of(context).push(
+                      MaterialPageRoute<void>(
+                        builder: (_) => VerifiableCredentialScreen(
+                          storage: widget.storage,
+                        ),
+                      ),
+                    );
+                    return;
+                  }
+                  showFillerReplicaPlaceholder(
+                    context,
+                    title: item.title.replaceAll('\n', ' '),
+                    assetPath: item.assetPath,
+                  );
+                },
               );
             },
           ),

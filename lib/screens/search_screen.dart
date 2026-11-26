@@ -4,6 +4,7 @@ import '../data/seed_data.dart';
 import '../models/document_models.dart';
 import '../services/local_storage_service.dart';
 import '../theme/app_colors.dart';
+import '../widgets/new_in_digilocker_carousel.dart';
 import '../widgets/placeholder_sheet.dart';
 
 class SearchScreen extends StatefulWidget {
@@ -548,6 +549,8 @@ class _SearchScreenState extends State<SearchScreen> {
                   ),
                 ),
               ],
+              const SizedBox(height: 24),
+              const NewInDigiLockerCarousel(),
             ],
           ),
         ),

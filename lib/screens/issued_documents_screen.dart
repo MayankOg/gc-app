@@ -60,10 +60,10 @@ class _IssuedDocumentsScreenState extends State<IssuedDocumentsScreen> {
                 title: const Text('View Document'),
                 onTap: () {
                   Navigator.pop(ctx);
-                  showDocumentPlaceholderSheet(
+                  openIssuedDocumentView(
                     context,
+                    storage: widget.storage,
                     doc: doc,
-                    photoAsset: widget.storage.profile.photoAsset,
                   );
                 },
               ),
@@ -275,10 +275,10 @@ class _IssuedDocumentsScreenState extends State<IssuedDocumentsScreen> {
                       padding: const EdgeInsets.only(bottom: 14),
                       child: _IssuedDocumentTile(
                         doc: doc,
-                        onTap: () => showDocumentPlaceholderSheet(
+                        onTap: () => openIssuedDocumentView(
                           context,
+                          storage: widget.storage,
                           doc: doc,
-                          photoAsset: widget.storage.profile.photoAsset,
                         ),
                         onMore: () => _showDocActions(doc),
                       ),

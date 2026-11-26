@@ -4,6 +4,7 @@ import '../services/local_storage_service.dart';
 import '../theme/app_colors.dart';
 import '../widgets/placeholder_sheet.dart';
 import 'login_screen.dart';
+import 'my_profile_screen.dart';
 
 class MenuScreen extends StatelessWidget {
   const MenuScreen({super.key, required this.storage});
@@ -35,32 +36,33 @@ class MenuScreen extends StatelessWidget {
             physics: const BouncingScrollPhysics(
               parent: AlwaysScrollableScrollPhysics(),
             ),
-            padding: const EdgeInsets.fromLTRB(18, 12, 18, 26),
+            padding: const EdgeInsets.fromLTRB(16, 10, 16, 14),
             child: Column(
               children: [
-                // Profile Card
-                _MenuCardContainer(
+                // Profile Card (thin crisp gray border matching screenshot)
+                Container(
+                  decoration: BoxDecoration(
+                    color: Colors.white,
+                    borderRadius: BorderRadius.circular(12),
+                    border: Border.all(color: const Color(0xFFC4C4CC), width: 1),
+                  ),
                   child: InkWell(
-                    borderRadius: BorderRadius.circular(14),
-                    onTap: () => showFillerReplicaPlaceholder(
-                      context,
-                      title: 'Profile — ${profile.name}',
-                      subtitle:
-                          'Mobile: +91 ${profile.mobile}\nState: ${profile.state}\nAadhaar: ${profile.aadhaarMasked}\nRTO: ${profile.rto}',
+                    borderRadius: BorderRadius.circular(12),
+                    onTap: () => Navigator.of(context).push(
+                      MaterialPageRoute<void>(
+                        builder: (_) => MyProfileScreen(storage: storage),
+                      ),
                     ),
                     child: Padding(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 14,
-                        vertical: 12,
-                      ),
+                      padding: const EdgeInsets.fromLTRB(14, 10, 14, 10),
                       child: Row(
                         children: [
                           ClipRRect(
-                            borderRadius: BorderRadius.circular(10),
+                            borderRadius: BorderRadius.circular(8),
                             child: Image.asset(
                               profile.photoAsset,
                               width: 56,
-                              height: 56,
+                              height: 64,
                               fit: BoxFit.cover,
                             ),
                           ),
@@ -72,7 +74,7 @@ class MenuScreen extends StatelessWidget {
                                 Text(
                                   profile.name,
                                   style: const TextStyle(
-                                    fontSize: 16.5,
+                                    fontSize: 16,
                                     fontWeight: FontWeight.w700,
                                     color: AppColors.textPrimary,
                                   ),
@@ -83,15 +85,15 @@ class MenuScreen extends StatelessWidget {
                                     Text(
                                       'Verified',
                                       style: TextStyle(
-                                        fontSize: 13,
+                                        fontSize: 12.5,
                                         color: AppColors.textSecondary,
                                       ),
                                     ),
-                                    SizedBox(width: 8),
+                                    SizedBox(width: 12),
                                     Icon(
                                       Icons.verified_user_rounded,
-                                      size: 16,
-                                      color: AppColors.verifiedGreen,
+                                      size: 15,
+                                      color: Color(0xFF34A853),
                                     ),
                                   ],
                                 ),
@@ -100,20 +102,21 @@ class MenuScreen extends StatelessWidget {
                           ),
                           const Icon(
                             Icons.chevron_right_rounded,
-                            color: Color(0xFF757582),
+                            size: 20,
+                            color: Color(0xFF6B6B76),
                           ),
                         ],
                       ),
                     ),
                   ),
                 ),
-                const SizedBox(height: 16),
+                const SizedBox(height: 12),
                 // Group 1: Drive, My Account, Nominee, Settings
                 _MenuCardContainer(
                   child: Column(
                     children: [
                       _MenuRow(
-                        icon: Icons.credit_card_outlined,
+                        iconAsset: 'assets/menu/menu_drive.png',
                         label: 'Drive',
                         onTap: () => showFillerReplicaPlaceholder(
                           context,
@@ -122,7 +125,7 @@ class MenuScreen extends StatelessWidget {
                         ),
                       ),
                       _MenuRow(
-                        icon: Icons.person_outline_rounded,
+                        iconAsset: 'assets/menu/menu_my_account.png',
                         label: 'My Account',
                         onTap: () => showFillerReplicaPlaceholder(
                           context,
@@ -130,7 +133,7 @@ class MenuScreen extends StatelessWidget {
                         ),
                       ),
                       _MenuRow(
-                        icon: Icons.person_add_alt_1_outlined,
+                        iconAsset: 'assets/menu/menu_nominee.png',
                         label: 'Nominee',
                         onTap: () => showFillerReplicaPlaceholder(
                           context,
@@ -139,7 +142,7 @@ class MenuScreen extends StatelessWidget {
                         ),
                       ),
                       _MenuRow(
-                        icon: Icons.settings_outlined,
+                        iconAsset: 'assets/menu/menu_settings.png',
                         label: 'Settings',
                         showDivider: false,
                         onTap: () => showFillerReplicaPlaceholder(
@@ -150,13 +153,13 @@ class MenuScreen extends StatelessWidget {
                     ],
                   ),
                 ),
-                const SizedBox(height: 16),
+                const SizedBox(height: 12),
                 // Group 2: Scan QR, My Activity
                 _MenuCardContainer(
                   child: Column(
                     children: [
                       _MenuRow(
-                        icon: Icons.qr_code_scanner_rounded,
+                        iconAsset: 'assets/menu/menu_scan_qr.png',
                         label: 'Scan QR',
                         onTap: () => showFillerReplicaPlaceholder(
                           context,
@@ -165,7 +168,7 @@ class MenuScreen extends StatelessWidget {
                         ),
                       ),
                       _MenuRow(
-                        icon: Icons.monitor_heart_outlined,
+                        iconAsset: 'assets/menu/menu_my_activity.png',
                         label: 'My Activity',
                         showDivider: false,
                         onTap: () => showFillerReplicaPlaceholder(
@@ -181,13 +184,13 @@ class MenuScreen extends StatelessWidget {
                     ],
                   ),
                 ),
-                const SizedBox(height: 16),
+                const SizedBox(height: 12),
                 // Group 3: Need Help, About
                 _MenuCardContainer(
                   child: Column(
                     children: [
                       _MenuRow(
-                        icon: Icons.info_outline_rounded,
+                        iconAsset: 'assets/menu/menu_need_help.png',
                         label: 'Need Help',
                         onTap: () => showFillerReplicaPlaceholder(
                           context,
@@ -195,26 +198,26 @@ class MenuScreen extends StatelessWidget {
                         ),
                       ),
                       _MenuRow(
-                        icon: Icons.info_outline_rounded,
+                        iconAsset: 'assets/menu/menu_about.png',
                         label: 'About',
                         showDivider: false,
                         onTap: () => showFillerReplicaPlaceholder(
                           context,
                           title: 'About DigiLocker',
                           subtitle:
-                              'Offline DigiLocker Trial App for Mayank Sharma (Uttar Pradesh).\nApp Version: 4.4.2',
+                              'Offline DigiLocker Trial App for Mayank Sharma (Hathras, Uttar Pradesh).\nApp Version: 4.4.2',
                         ),
                       ),
                     ],
                   ),
                 ),
-                const SizedBox(height: 16),
+                const SizedBox(height: 12),
                 // Group 4: Switch Account, Logout
                 _MenuCardContainer(
                   child: Column(
                     children: [
                       _MenuRow(
-                        icon: Icons.shuffle_rounded,
+                        iconAsset: 'assets/menu/menu_switch_account.png',
                         label: 'Switch Account',
                         onTap: () => Navigator.of(context).push(
                           MaterialPageRoute<void>(
@@ -223,7 +226,7 @@ class MenuScreen extends StatelessWidget {
                         ),
                       ),
                       _MenuRow(
-                        icon: Icons.logout_rounded,
+                        iconAsset: 'assets/menu/menu_logout.png',
                         label: 'Logout',
                         isDestructive: true,
                         showDivider: false,
@@ -232,11 +235,11 @@ class MenuScreen extends StatelessWidget {
                     ],
                   ),
                 ),
-                const SizedBox(height: 18),
+                const SizedBox(height: 12),
                 const Text(
                   'APP VERSION : 4.4.2',
                   style: TextStyle(
-                    fontSize: 13.5,
+                    fontSize: 13,
                     letterSpacing: 0.4,
                     color: AppColors.textPrimary,
                     fontWeight: FontWeight.w500,
@@ -262,7 +265,14 @@ class _MenuCardContainer extends StatelessWidget {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: const Color(0xFFE5E5EC)),
+        border: Border.all(color: const Color(0xFFE7E7EE)),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withValues(alpha: 0.03),
+            blurRadius: 6,
+            offset: const Offset(0, 2),
+          ),
+        ],
       ),
       child: child,
     );
@@ -271,14 +281,14 @@ class _MenuCardContainer extends StatelessWidget {
 
 class _MenuRow extends StatelessWidget {
   const _MenuRow({
-    required this.icon,
+    required this.iconAsset,
     required this.label,
     required this.onTap,
     this.isDestructive = false,
     this.showDivider = true,
   });
 
-  final IconData icon;
+  final String iconAsset;
   final String label;
   final VoidCallback onTap;
   final bool isDestructive;
@@ -286,7 +296,6 @@ class _MenuRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final color = isDestructive ? AppColors.logoutRed : AppColors.primaryPurple;
     final textColor =
         isDestructive ? AppColors.logoutRed : AppColors.textPrimary;
 
@@ -296,16 +305,23 @@ class _MenuRow extends StatelessWidget {
           onTap: onTap,
           borderRadius: BorderRadius.circular(12),
           child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 15),
+            padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 12.5),
             child: Row(
               children: [
-                Icon(icon, size: 22, color: color),
+                SizedBox(
+                  width: 24,
+                  height: 22,
+                  child: Image.asset(
+                    iconAsset,
+                    fit: BoxFit.contain,
+                  ),
+                ),
                 const SizedBox(width: 18),
                 Expanded(
                   child: Text(
                     label,
                     style: TextStyle(
-                      fontSize: 15.5,
+                      fontSize: 15,
                       fontWeight: FontWeight.w400,
                       color: textColor,
                     ),
@@ -318,7 +334,7 @@ class _MenuRow extends StatelessWidget {
         if (showDivider)
           const Padding(
             padding: EdgeInsets.symmetric(horizontal: 16),
-            child: Divider(height: 1, thickness: 1, color: AppColors.divider),
+            child: Divider(height: 1, thickness: 1, color: Color(0xFFF0F0F5)),
           ),
       ],
     );

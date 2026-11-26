@@ -27,13 +27,27 @@ void main() {
 
     expect(find.text('Welcome, Mayank Sharma'), findsOneWidget);
     expect(find.text('Aadhaar Card'), findsOneWidget);
-    expect(find.text('UP1620230048192'), findsOneWidget);
+    expect(find.text('UP8620230048192'), findsOneWidget);
+    expect(find.text('New in DigiLocker'), findsOneWidget);
 
-    // Tap Aadhaar Card on Home to verify placeholder sheet fits cleanly
+    // Tap View All Credentials -> VerifiableCredentialScreen
+    await tester.tap(find.text('View All Credentials'));
+    await tester.pumpAndSettle();
+    expect(find.text('Verifiable Credential'), findsOneWidget);
+    expect(find.text('Get a Verified Credential Now!'), findsOneWidget);
+    expect(find.text('Add Credential'), findsOneWidget);
+    await tester.tap(find.byIcon(Icons.arrow_back_rounded));
+    await tester.pumpAndSettle();
+
+    // Tap Aadhaar Card on Home to verify exact AadhaarCardScreen
     await tester.tap(find.text('Aadhaar Card'));
     await tester.pumpAndSettle();
-    expect(find.text('Close Preview'), findsOneWidget);
-    await tester.tap(find.text('Close Preview'));
+    expect(find.text('xxxxxxxx1380'), findsOneWidget);
+    expect(
+      find.textContaining('Sarasvati kunj, Munshi gajadhar singh marg'),
+      findsOneWidget,
+    );
+    await tester.tap(find.byIcon(Icons.arrow_back_rounded));
     await tester.pumpAndSettle();
 
     // Switch to Issued tab via bottom nav
@@ -44,11 +58,26 @@ void main() {
     expect(find.text('PAN Verification Record'), findsOneWidget);
     expect(find.text('Degree/ Diploma Marksheet'), findsNothing);
 
-    // Tap Driving License in Issued tab to verify UP placeholder sheet
+    // Tap Driving License in Issued tab to verify exact DrivingLicenseScreen
     await tester.tap(find.text('Driving License').last);
     await tester.pumpAndSettle();
-    expect(find.text('Close Preview'), findsOneWidget);
-    await tester.tap(find.text('Close Preview'));
+    expect(find.text('MAYANK SHARMA'), findsOneWidget);
+    expect(find.text('UP86 20230048192'), findsOneWidget);
+    await tester.scrollUntilVisible(find.text('Tap to Zoom'), 200);
+    await tester.tap(find.text('Tap to Zoom'));
+    await tester.pumpAndSettle();
+    expect(find.text('Verified DigiLocker QR'), findsOneWidget);
+    await tester.tap(find.text('Close'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byIcon(Icons.arrow_back_rounded));
+    await tester.pumpAndSettle();
+
+    // Tap PAN Verification Record in Issued tab to verify exact PanCardScreen
+    await tester.tap(find.text('PAN Verification Record'));
+    await tester.pumpAndSettle();
+    expect(find.text('PAN CARD'), findsOneWidget);
+    expect(find.text('ODWPS8702N'), findsOneWidget);
+    await tester.tap(find.byIcon(Icons.arrow_back_rounded));
     await tester.pumpAndSettle();
 
     // Switch to Search tab
@@ -56,12 +85,23 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Most Popular Documents'), findsOneWidget);
     expect(find.text('Categories'), findsOneWidget);
+    expect(find.text('New in DigiLocker'), findsOneWidget);
 
-    // Switch to Menu tab & test Logout -> Login -> PIN 160203
+    // Switch to Menu tab & test My Profile -> Logout -> Login -> PIN 160203
     await tester.tap(find.text('Menu'));
     await tester.pumpAndSettle();
     expect(find.text('Mayank Sharma'), findsOneWidget);
     expect(find.text('APP VERSION : 4.4.2'), findsOneWidget);
+
+    await tester.tap(find.text('Mayank Sharma'));
+    await tester.pumpAndSettle();
+    expect(find.text('My Profile'), findsOneWidget);
+    expect(find.text('Generate vCard'), findsOneWidget);
+    expect(find.text('16-02-2003'), findsOneWidget);
+    expect(find.text('8448712108'), findsOneWidget);
+    expect(find.text('Add Email'), findsOneWidget);
+    await tester.tap(find.byIcon(Icons.arrow_back_rounded));
+    await tester.pumpAndSettle();
 
     await tester.scrollUntilVisible(find.text('Logout'), 200);
     await tester.tap(find.text('Logout'));

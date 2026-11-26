@@ -6,6 +6,7 @@ class UserProfile {
   const UserProfile({
     required this.name,
     required this.mobile,
+    this.email,
     required this.aadhaarMasked,
     required this.dob,
     required this.gender,
@@ -19,6 +20,7 @@ class UserProfile {
 
   final String name;
   final String mobile;
+  final String? email;
   final String aadhaarMasked;
   final String dob;
   final String gender;
@@ -29,9 +31,29 @@ class UserProfile {
   final String photoAsset;
   final bool verified;
 
+  UserProfile copyWith({
+    String? mobile,
+    String? email,
+  }) =>
+      UserProfile(
+        name: name,
+        mobile: mobile ?? this.mobile,
+        email: email ?? this.email,
+        aadhaarMasked: aadhaarMasked,
+        dob: dob,
+        gender: gender,
+        guardianName: guardianName,
+        address: address,
+        state: state,
+        rto: rto,
+        photoAsset: photoAsset,
+        verified: verified,
+      );
+
   Map<String, dynamic> toJson() => {
         'name': name,
         'mobile': mobile,
+        'email': email,
         'aadhaarMasked': aadhaarMasked,
         'dob': dob,
         'gender': gender,
@@ -46,6 +68,7 @@ class UserProfile {
   factory UserProfile.fromJson(Map<String, dynamic> json) => UserProfile(
         name: json['name'] as String,
         mobile: json['mobile'] as String,
+        email: json['email'] as String?,
         aadhaarMasked: json['aadhaarMasked'] as String,
         dob: json['dob'] as String,
         gender: json['gender'] as String,
