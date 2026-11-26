@@ -55,9 +55,9 @@ class _VerifiableCredentialScreenState
                 ),
               ),
               const SizedBox(height: 4),
-              const Text(
-                'Select an offline verified document for Mayank Sharma:',
-                style: TextStyle(fontSize: 13, color: AppColors.textSecondary),
+              Text(
+                'Select an offline verified document for ${widget.storage.profile.name}:',
+                style: const TextStyle(fontSize: 13, color: AppColors.textSecondary),
               ),
               const SizedBox(height: 12),
               ...List.generate(docs.length, (i) {

@@ -23,7 +23,7 @@ class AadhaarCardScreen extends StatelessWidget {
       'name': document.details['Name'] ?? p.name,
       'dob': document.details['DOB'] ?? '2003-02-16',
       'gender': document.details['Gender'] ?? p.gender,
-      'aadhaar': document.details['Aadhaar'] ?? 'xxxxxxxx1380',
+      'aadhaar': document.details['Aadhaar'] ?? p.aadhaarMasked,
       'address': document.details['Address'] ?? p.address,
       'verified': true,
     });
@@ -34,7 +34,7 @@ class AadhaarCardScreen extends StatelessWidget {
     final profile = storage.profile;
     final d = document.details;
     final qrPayload = _qrPayload();
-    final maskedNo = d['Aadhaar'] ?? 'xxxxxxxx1380';
+    final maskedNo = d['Aadhaar'] ?? profile.aadhaarMasked;
 
     return DocumentViewerShell(
       title: 'Aadhaar Card',

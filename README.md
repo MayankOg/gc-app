@@ -133,3 +133,23 @@ The live site is served from the `gh-pages` branch with `--base-href "/gc-app/"`
 flutter build web --release --base-href "/gc-app/"
 # Copy build/web/* plus .nojekyll and 404.html (= index.html) to the gh-pages branch and push.
 ```
+
+---
+
+## 4. Customize for a New User's Identity (Checklist)
+
+All personal identity data is centralized so a new user (or agent) can re-skin the entire app for a different person without hunting across UI screens:
+
+1. **Replace Portrait Image:**
+   - Overwrite `assets/images/mayank_sharma.jpg` with the new user's portrait photo (or add a new file under `assets/images/` and update `UserProfile.photoAsset` in `lib/data/seed_data.dart`).
+   - This single asset automatically updates **Home**, **Menu**, **My Profile**, **Aadhaar Card**, **Driving License**, and the green-ringed document header avatars.
+2. **Edit Identity, Documents & Security PIN (`lib/data/seed_data.dart`):**
+   - `SeedData.hardcodedPin` — 6-digit login placeholder PIN (used automatically across Login UI validation and demo hint).
+   - `SeedData.defaultProfile` — `name`, `mobile`, `aadhaarMasked`, `dob`, `gender`, `guardianName`, `address`, `state`, `rto`, `photoAsset`.
+   - `SeedData.defaultIssuedDocuments` — update the 3 records (`aadhaar_mayank`, `dl_mayank_up`, `pan_mayank`) with the new user's masked Aadhaar, Driving License number/RTO/vehicle classes/dates/address, and PAN details.
+3. **Bump Offline Storage Cache Keys (`lib/services/local_storage_service.dart`):**
+   - Increment `_kProfile` (e.g. `dl_user_profile_v3`) and `_kIssuedDocs` (e.g. `dl_issued_docs_v4`) so previously cached browser/device `SharedPreferences` data is replaced by the new user's `SeedData`.
+4. **Update Tests & Signing:**
+   - Update the expected name/document assertions in `test/widget_test.dart`, then run `flutter analyze && flutter test`.
+   - For iOS device deployment under a new Apple ID, update `DEVELOPMENT_TEAM` and `PRODUCT_BUNDLE_IDENTIFIER` in `ios/Runner.xcodeproj/project.pbxproj`.
+   - For GitHub Pages under a different repo name, pass `--base-href "/<your-repo-name>/"` to `flutter build web --release`.

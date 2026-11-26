@@ -205,7 +205,7 @@ class MenuScreen extends StatelessWidget {
                           context,
                           title: 'About DigiLocker',
                           subtitle:
-                              'Offline DigiLocker Trial App for Mayank Sharma (Hathras, Uttar Pradesh).\nApp Version: 4.4.2',
+                              'Offline DigiLocker Trial App for ${profile.name} (${profile.state}).\nApp Version: 4.4.2',
                         ),
                       ),
                     ],

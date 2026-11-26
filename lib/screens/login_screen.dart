@@ -79,7 +79,8 @@ class _LoginScreenState extends State<LoginScreen> {
     if (!mounted) return;
     if (!ok) {
       setState(() {
-        _errorText = 'Incorrect PIN. Use offline placeholder PIN 160203.';
+        _errorText =
+            'Incorrect PIN. Use offline placeholder PIN ${SeedData.hardcodedPin}.';
       });
       return;
     }
@@ -407,7 +408,7 @@ class _LoginScreenState extends State<LoginScreen> {
       ),
       const SizedBox(height: 10),
       Text(
-        'Placeholder offline auth for Mayank Sharma (${_identifierController.text.trim()})',
+        'Placeholder offline auth for ${widget.storage.profile.name} (${_identifierController.text.trim()})',
         style: const TextStyle(fontSize: 13.5, color: AppColors.textSecondary),
       ),
       const SizedBox(height: 18),
@@ -464,7 +465,7 @@ class _LoginScreenState extends State<LoginScreen> {
         children: [
           const Expanded(
             child: Text(
-              'Demo PIN: 160203',
+              'Demo PIN: ${SeedData.hardcodedPin}',
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               style: TextStyle(
@@ -479,7 +480,7 @@ class _LoginScreenState extends State<LoginScreen> {
               _pinController.text = SeedData.hardcodedPin;
             },
             child: const Text(
-              'Auto-fill 160203',
+              'Auto-fill ${SeedData.hardcodedPin}',
               style: TextStyle(
                 fontSize: 12.5,
                 color: AppColors.primaryPurple,
