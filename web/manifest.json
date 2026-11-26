@@ -1,11 +1,11 @@
 {
-    "name": "digilocker_clone",
-    "short_name": "digilocker_clone",
+    "name": "DigiLocker",
+    "short_name": "DigiLocker",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "background_color": "#5A30EF",
+    "theme_color": "#5A30EF",
+    "description": "Document Wallet to Empower Citizens",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [
